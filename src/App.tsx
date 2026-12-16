@@ -11,6 +11,9 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import { SavedPage } from './pages/SavedPage';
 import { SubmitPage } from './pages/SubmitPage';
 
+// Vite sets BASE_URL from the build base: `/` locally and `/signal-internet-discovery/` for GitHub Pages.
+const basename = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
+
 function AnimatedRoutes() {
   const location = useLocation();
 
@@ -30,7 +33,7 @@ function AnimatedRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <LibraryProvider>
         <MotionConfig reducedMotion="user">
           <ScrollToTop />

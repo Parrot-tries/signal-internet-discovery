@@ -10,9 +10,9 @@
 
 **SIGNAL** is a curated digital archive for discovering forgotten websites, independent projects, open-source tools and hidden corners of the internet. It feels like an independent technology magazine: dark editorial layout, editorial typography, hand-picked entries and no algorithmic feed.
 
-> **Live demo:** [https://signal-the-internet-s-lost-found-010wyc.freebuff.site](https://signal-the-internet-s-lost-found-010wyc.freebuff.site)
+> **Live demo:** [https://parrot-tries.github.io/signal-internet-discovery/](https://parrot-tries.github.io/signal-internet-discovery/)
 >
-> The live site runs on Freebuff Sites (Cloudflare Workers static hosting) because no Vercel or GitHub login was available during the build. `vercel.json` is included for a Vercel deploy when you want to move it (see [Deploying to Vercel](#deploying-to-vercel)). The GitHub repository has not been published yet; see [Pushing to GitHub](#pushing-to-github).
+> The site is hosted on GitHub Pages and published by the `Deploy to GitHub Pages` workflow on every push to `main`. Code lives at [Parrot-tries/signal-internet-discovery](https://github.com/Parrot-tries/signal-internet-discovery). `vercel.json` is kept for an optional Vercel deploy (see [Deploying to Vercel](#deploying-to-vercel)).
 
 ![SIGNAL homepage on desktop](screenshots/desktop-home.png)
 
@@ -66,7 +66,7 @@ Every seed URL was checked before release. Descriptions are original editorial n
 | Fonts | Space Grotesk, Instrument Serif, IBM Plex Mono via Fontsource (self-hosted) |
 | Persistence | Browser LocalStorage |
 | Quality | Node-based browser QA with `playwright-core` against system Chrome or Edge |
-| Deployment | Live on Freebuff Sites (`site-worker.mjs` + `sites.manifest.json`); Vercel config in `vercel.json` for a Vercel deploy |
+| Deployment | GitHub Pages via `.github/workflows/deploy.yml`; `vercel.json` kept for an optional Vercel deploy |
 
 ## Getting started
 
@@ -109,7 +109,9 @@ $env:SIGNAL_URL="http://127.0.0.1:4173"; npm run qa
 
 ```text
 signal-internet-discovery/
-├── .github/workflows/ci.yml build and browser QA on every push and pull request
+├── .github/workflows/
+│   ├── ci.yml               build and browser QA on every push and pull request
+│   └── deploy.yml           build and deploy to GitHub Pages on pushes to main
 ├── public/                  favicon.svg, logo.svg, generated og.png, robots.txt
 ├── screenshots/             real desktop and mobile captures
 ├── scripts/
@@ -132,8 +134,6 @@ signal-internet-discovery/
 │   ├── App.tsx              routes, providers, animated route transitions
 │   └── main.tsx             entry point and font imports
 ├── index.html               meta tags, Open Graph and Twitter card tags
-├── site-worker.mjs          Worker that serves dist/ and falls back to index.html for deep links
-├── sites.manifest.json      Freebuff Sites deploy manifest
 ├── vercel.json              framework, build, output and SPA rewrite
 └── LICENSE                  MIT
 ```
@@ -159,21 +159,38 @@ If either value is missing, malformed, the wrong shape or contains unsafe links,
 
 ## Deployment
 
-### Current live deployment
+### Current live deployment (GitHub Pages)
 
-The site is published on Freebuff Sites at <https://signal-the-internet-s-lost-found-010wyc.freebuff.site>. The build is `dist/`, served by `site-worker.mjs`, which returns `index.html` for deep links such as `/explore` and `/discoveries/radio-garden`. Social image tags in `index.html` use the absolute production URL. If the domain changes, update those tags and redeploy.
+The site is published with GitHub Pages at <https://parrot-tries.github.io/signal-internet-discovery/>. The repository is <https://github.com/Parrot-tries/signal-internet-discovery>.
 
-To redeploy: run `npm run build`, then deploy the project with the Sites manifest `sites.manifest.json` (entrypoint `site-worker.mjs`, assets `dist/`, `spa: true`) and publish the production environment.
+GitHub Pages serves project sites from a subpath (`/signal-internet-discovery/`). Three things make that work:
 
-### Deploying to Vercel
+- `vite.config.ts` uses the base `/signal-internet-discovery/` when Vite runs in `pages` mode. Local dev, preview and CI keep the root base `/`.
+- `src/App.tsx` passes `import.meta.env.BASE_URL` as the React Router `basename`, so navigation and deep links keep the subpath.
+- The deploy workflow copies `dist/index.html` to `dist/404.html` and adds `.nojekyll`. GitHub Pages returns `404.html` for unknown paths, so deep links such as `/explore` and `/discoveries/radio-garden` load the app on refresh or direct visit.
 
-`vercel.json` is already configured for Vite: build `npm run build`, output `dist`, install `npm install`, and a catch-all rewrite to `index.html` so direct URLs such as `/explore` and `/discoveries/radio-garden` work.
+Social image tags in `index.html` use the absolute Pages URL. If the site moves to another domain, update those tags, rebuild and redeploy.
 
-**Option A — connect GitHub (recommended)**
+### How the GitHub Pages deploy works
 
-1. Create a public GitHub repository named `signal-internet-discovery` under your account.
-2. Push this project (see below).
-3. In Vercel, choose **Add New → Project**, import the repository and keep the detected Vite settings. Deploy.
+- `.github/workflows/deploy.yml` runs on every push to `main` and on manual `workflow_dispatch`.
+- It installs dependencies, runs `npm run build -- --mode pages` (type check plus Vite build), adds the SPA fallback, uploads `dist/` with `actions/upload-pages-artifact` and deploys with `actions/deploy-pages`.
+- The repository setting must be **Settings → Pages → Build and deployment → Source: GitHub Actions**. It is already enabled for this repository.
+- A failed deploy leaves the previous Pages release online. Open the **Actions** tab to see the run log.
+
+To run the browser QA suite against the live Pages site:
+
+```bash
+SIGNAL_URL=https://parrot-tries.github.io/signal-internet-discovery npm run qa
+```
+
+### Deploying to Vercel (optional)
+
+`vercel.json` is already configured for Vite: build `npm run build`, output `dist`, install `npm install`, and a catch-all rewrite to `index.html` so direct URLs such as `/explore` and `/discoveries/radio-garden` work. Vercel serves the site from the domain root, so no `pages` mode is needed.
+
+**Option A — connect GitHub**
+
+1. In Vercel, choose **Add New → Project**, import `Parrot-tries/signal-internet-discovery` and keep the detected Vite settings. Deploy.
 
 **Option B — Vercel CLI**
 
@@ -184,16 +201,14 @@ npx vercel --prod
 
 In both cases, after the first deploy, replace the "Live demo" URL at the top of this README and the `og:image`, `og:url` and `twitter:image` values in `index.html` with the new domain, then rebuild.
 
-### Pushing to GitHub
+### Working with the GitHub repository
+
+The remote is already set:
 
 ```bash
-# Option 1: GitHub CLI
-gh auth login
-gh repo create signal-internet-discovery --public --source=. --remote=origin --push
-
-# Option 2: create an empty public repository in the browser, then:
-git remote add origin https://github.com/<your-username>/signal-internet-discovery.git
-git push -u origin main
+git remote -v                                   # origin -> https://github.com/Parrot-tries/signal-internet-discovery.git
+git add -A && git commit -m "your message"
+git push                                        # runs CI and the Pages deploy on GitHub
 ```
 
 No secrets or environment variables are required.
@@ -204,7 +219,7 @@ No secrets or environment variables are required.
 - **The seed archive ships in source.** Adding or editing curated entries means changing `src/data/discoveries.ts` and redeploying.
 - **Illustration is procedural, not photographic.** Entries do not show screenshots of the external sites; this avoids broken images, hotlinking and copyright questions.
 - **External sites can change.** SIGNAL links out and does not monitor uptime or content. All 24 URLs returned HTTP 200 at release.
-- **CI runs on GitHub.** `.github/workflows/ci.yml` runs the type check, production build and full browser QA suite on every push and pull request, using the Chrome preinstalled on the runner. The Vercel build runs only the type check and production build.
+- **CI and deploy run on GitHub.** `.github/workflows/ci.yml` runs the type check, production build and full browser QA suite on every push and pull request, using the Chrome preinstalled on the runner. `.github/workflows/deploy.yml` publishes `main` to GitHub Pages. The Vercel build, if used, runs only the type check and production build.
 - **Open Graph image uses the current production URL.** Update `og:image`, `og:url` and `twitter:image` in `index.html` if the site moves to another domain.
 
 ## Future improvements

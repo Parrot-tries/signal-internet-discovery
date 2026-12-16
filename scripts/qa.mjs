@@ -44,7 +44,14 @@ const page = await context.newPage();
 page.setDefaultTimeout(8000);
 
 page.on('console', (message) => {
-  if (message.type() === 'error') consoleErrors.push(message.text());
+  if (message.type() !== 'error') return;
+  const text = message.text();
+  // GitHub Pages has no URL rewrites: on a project site, deep links and reloads
+  // get 404.html with HTTP 404, and Chromium logs that document 404. Ignore it
+  // only when the failing URL is the page itself, so missing assets still count.
+  const source = message.location().url;
+  const isDocument404Fallback = /the server responded with a status of 404/.test(text) && source === page.url();
+  if (!isDocument404Fallback) consoleErrors.push(text);
 });
 page.on('pageerror', (error) => pageErrors.push(error.message));
 page.on('requestfailed', (request) => {
@@ -56,6 +63,9 @@ page.on('requestfailed', (request) => {
     failedRequests.push(`${request.method()} ${url} — ${request.failure()?.errorText ?? 'failed'}`);
   }
 });
+
+// Path prefix for subpath hosts such as GitHub Pages (/signal-internet-discovery); empty for root hosts.
+const basePath = new URL(BASE_URL).pathname.replace(/\/+$/, '');
 
 const cards = page.locator('main article.discovery-card');
 const tuningSection = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Tune the signal.' }) });
@@ -204,7 +214,7 @@ await check('Saving a discovery persists across navigation and reload', async ()
   await page.getByRole('button', { name: 'Remove Radio Garden from saved' }).waitFor();
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('signal.saved.v1') ?? '[]')), ['radio-garden']);
 
-  await page.locator('header nav[aria-label="Primary"] a[href="/saved"]').click();
+  await page.locator(`header nav[aria-label="Primary"] a[href="${basePath}/saved"]`).click();
   await page.waitForURL(/\/saved$/);
   await page.getByRole('heading', { name: 'Saved for later.' }).waitFor();
   await waitForCount(cards, 1);
@@ -359,7 +369,7 @@ await check('Local submission persists, is searchable in the explorer and surviv
 await check('An added submission can be saved and shows up in the collection', async () => {
   await page.getByRole('button', { name: 'Save The Session' }).click();
   await page.getByRole('button', { name: 'Remove The Session from saved' }).waitFor();
-  await page.locator('header nav[aria-label="Primary"] a[href="/saved"]').click();
+  await page.locator(`header nav[aria-label="Primary"] a[href="${basePath}/saved"]`).click();
   await page.waitForURL(/\/saved$/);
   await page.getByRole('heading', { name: 'Saved for later.' }).waitFor();
   await waitForCount(cards, 1);

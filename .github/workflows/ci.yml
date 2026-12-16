@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-qa:
+    name: Build and browser QA
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and type check
+        run: npm run build
+
+      - name: Find a Chromium browser
+        run: |
+          for browser in /usr/bin/google-chrome /usr/bin/chromium /usr/bin/chromium-browser; do
+            if [ -x "$browser" ]; then
+              echo "CHROME_PATH=$browser" >> "$GITHUB_ENV"
+              echo "Using $browser"
+              "$browser" --version
+              exit 0
+            fi
+          done
+          echo "::error::No Chromium browser found on this runner."
+          exit 1
+
+      - name: Start preview server
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > "$RUNNER_TEMP/preview.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/preview.pid"
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173 > /dev/null; then
+              echo "Preview server is ready."
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::Preview server did not start."
+          cat "$RUNNER_TEMP/preview.log"
+          exit 1
+
+      - name: Run browser QA
+        env:
+          SIGNAL_URL: http://127.0.0.1:4173
+        run: npm run qa
+
+      - name: Show preview server log
+        if: failure()
+        run: cat "$RUNNER_TEMP/preview.log" || true
+
+      - name: Stop preview server
+        if: always()
+        run: kill "$(cat "$RUNNER_TEMP/preview.pid")" 2>/dev/null || true

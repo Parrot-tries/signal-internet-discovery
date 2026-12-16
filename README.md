@@ -109,6 +109,7 @@ $env:SIGNAL_URL="http://127.0.0.1:4173"; npm run qa
 
 ```text
 signal-internet-discovery/
+├── .github/workflows/ci.yml build and browser QA on every push and pull request
 ├── public/                  favicon.svg, logo.svg, generated og.png, robots.txt
 ├── screenshots/             real desktop and mobile captures
 ├── scripts/
@@ -203,7 +204,7 @@ No secrets or environment variables are required.
 - **The seed archive ships in source.** Adding or editing curated entries means changing `src/data/discoveries.ts` and redeploying.
 - **Illustration is procedural, not photographic.** Entries do not show screenshots of the external sites; this avoids broken images, hotlinking and copyright questions.
 - **External sites can change.** SIGNAL links out and does not monitor uptime or content. All 24 URLs returned HTTP 200 at release.
-- **No automated test step in CI yet.** `npm run qa` is a local browser suite; the Vercel build runs the type check and production build.
+- **CI runs on GitHub.** `.github/workflows/ci.yml` runs the type check, production build and full browser QA suite on every push and pull request, using the Chrome preinstalled on the runner. The Vercel build runs only the type check and production build.
 - **Open Graph image uses the current production URL.** Update `og:image`, `og:url` and `twitter:image` in `index.html` if the site moves to another domain.
 
 ## Future improvements
@@ -213,7 +214,6 @@ No secrets or environment variables are required.
 - Saved collections as shareable public lists.
 - Per-entry generated OG images and richer related-signal recommendations.
 - Optional PWA installation and offline reading.
-- CI workflow running `npm run build` and `npm run qa` on every pull request.
 
 ## License and credits
 

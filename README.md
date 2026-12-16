@@ -1,0 +1,213 @@
+# SIGNAL
+
+### The Internet Is Bigger Than You Think.
+
+[![React](https://img.shields.io/badge/React-19-080908?style=flat-square&logo=react&logoColor=c8ff3d)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-8-080908?style=flat-square&logo=vite&logoColor=c8ff3d)](https://vite.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-080908?style=flat-square&logo=typescript&logoColor=c8ff3d)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-080908?style=flat-square&logo=tailwindcss&logoColor=c8ff3d)](https://tailwindcss.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-c8ff3d?style=flat-square)](LICENSE)
+
+**SIGNAL** is a curated digital archive for discovering forgotten websites, independent projects, open-source tools and hidden corners of the internet. It feels like an independent technology magazine: dark editorial layout, editorial typography, hand-picked entries and no algorithmic feed.
+
+> **Live demo:** not published yet. No Vercel or GitHub credentials were available during the build, so the production URL is waiting on the two-minute deploy in [Deploying to Vercel](#deploying-to-vercel). Replace this line with your verified URL after the first deploy.
+
+![SIGNAL homepage on desktop](screenshots/desktop-home.png)
+
+## Screenshots
+
+| Discovery explorer | Discovery detail |
+| --- | --- |
+| ![SIGNAL explorer](screenshots/discovery-explorer.png) | ![Radio Garden detail page](screenshots/discovery-detail.png) |
+
+| Mobile home | Mobile explorer | Mobile menu |
+| --- | --- | --- |
+| <img src="screenshots/mobile-home.png" width="240" alt="SIGNAL mobile home" /> | <img src="screenshots/mobile-explorer.png" width="240" alt="SIGNAL mobile explorer" /> | <img src="screenshots/mobile-menu.png" width="240" alt="SIGNAL mobile navigation" /> |
+
+More real captures live in [`screenshots/`](screenshots): featured section, submit form, saved collection, empty states, mobile detail. All screenshots are produced from the running app with `npm run screenshots`.
+
+## Features
+
+- **Editorial home page** with a large typographic hero, instant search, featured signals, latest additions, six territories and a classification-filtered curated grid.
+- **Explorer** with live title, description and tag search, category and classification filters, newest / A–Z sorting, active-filter clearing, result counts and a useful empty state. Filter state lives in the URL, so views can be shared and reloaded.
+- **Detail pages** for every entry: description, editorial note, classification, category, tags, archive number, save toggle, safe external link and nearby signals.
+- **Personal collection** saved to LocalStorage, with reload persistence, removal, a polished empty state and cross-tab sync.
+- **Submit a discovery** with accessible client-side validation: required fields, text limits, tag limits, URL normalisation (`https://` is added when omitted), public-domain checks, dangerous-scheme rejection and duplicate-URL detection.
+- **Local-first submissions** stored in LocalStorage. They appear instantly in the explorer, search, home and saved collection, and are clearly labelled as local-only. There is no fake community backend.
+- **Designed motion** with Framer Motion: page transitions, staggered reveals, card hover states, filter layout animation and bookmark feedback. `prefers-reduced-motion` is respected globally and through `MotionConfig`.
+- **Responsive and accessible**: tested from 360 px to 1440 px with no horizontal overflow, semantic landmarks, skip link, labelled controls, visible focus rings, `aria-pressed` filters and keyboard shortcuts (`/` to search, `Escape` to clear).
+- **Self-contained visuals**: logos, favicon, social card and per-entry generative artwork. No third-party images and no broken-image fallbacks needed.
+
+## The archive
+
+The seed archive contains **24 real websites** across six territories (Archives, Developer Tools, Creative Coding, Design, Maps & Place, Internet Culture) and five classifications:
+
+| Classification | Meaning | Colour |
+| --- | --- | --- |
+| **Lost** | Forgotten gems and old websites that still deserve a visit | Amber |
+| **Useful** | Tools and websites worth keeping within reach | Lime |
+| **Experimental** | Creative and unusual digital experiences | Violet |
+| **Open Source** | Projects and developer resources built in the open | Sky |
+| **Hidden** | Underrated corners that deserve more attention | Rose |
+
+Every seed URL was checked before release. Descriptions are original editorial notes, not copied site copy. `addedAt` records when an entry joined SIGNAL, not when the website was founded.
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| UI | React 19, TypeScript (strict), Vite 8 |
+| Styling | Tailwind CSS 4 theme tokens plus a small hand-written component layer |
+| Routing | React Router 7 (client-side SPA) |
+| Motion | Framer Motion 15 |
+| Icons | Lucide React |
+| Fonts | Space Grotesk, Instrument Serif, IBM Plex Mono via Fontsource (self-hosted) |
+| Persistence | Browser LocalStorage |
+| Quality | Node-based browser QA with `playwright-core` against system Chrome or Edge |
+| Deployment | Vercel (`vercel.json` with SPA rewrites) |
+
+## Getting started
+
+Requirements: **Node.js 20.19+** and npm. Chrome or Edge is needed only for `npm run qa` and `npm run screenshots`; set `CHROME_PATH` if the browser is not found automatically.
+
+```bash
+# 1. Install
+npm install
+
+# 2. Start the development server
+npm run dev          # http://127.0.0.1:5173
+
+# 3. Production build + type check
+npm run build        # tsc --noEmit && vite build -> dist/
+
+# 4. Preview the production build
+npm run preview      # http://127.0.0.1:4173
+```
+
+### Verify it yourself
+
+```bash
+# With the dev server running on port 5173 (or set SIGNAL_URL)
+npm run qa             # 29 browser checks: routes, search, filters, saving, submit, responsive, runtime errors
+npm run screenshots    # regenerates screenshots/*.png and public/og.png
+```
+
+Both scripts default to `http://127.0.0.1:5173`. To test another server, for example the production preview:
+
+```bash
+# Git Bash / macOS / Linux
+SIGNAL_URL=http://127.0.0.1:4173 npm run qa
+SIGNAL_URL=http://127.0.0.1:4173 npm run screenshots
+
+# PowerShell
+$env:SIGNAL_URL="http://127.0.0.1:4173"; npm run qa
+```
+
+## Project structure
+
+```text
+signal-internet-discovery/
+├── public/                  favicon.svg, logo.svg, generated og.png, robots.txt
+├── screenshots/             real desktop and mobile captures
+├── scripts/
+│   ├── browser.mjs          browser lookup, count and overflow helpers
+│   ├── qa.mjs               end-to-end checks against a running server
+│   ├── capture-screenshots.mjs
+│   └── og-card.html         source for public/og.png
+├── src/
+│   ├── components/
+│   │   ├── discovery/       cards, spotlight, grid, generative art, badges, filters, save button
+│   │   ├── forms/           SubmitForm with validation UX and confirmation state
+│   │   ├── layout/          Header, Footer, ScrollToTop
+│   │   └── ui/              Logo, PageTransition, Reveal, SectionHeading, EmptyState
+│   ├── data/                discoveries.ts (24 seeds), taxonomy.ts
+│   ├── hooks/               useLibrary.tsx (LocalStorage context), useDocumentTitle.ts
+│   ├── lib/                 validation.ts, search.ts, format.ts
+│   ├── pages/               Home, Explore, DiscoveryDetail, Saved, Submit, NotFound
+│   ├── styles/index.css     design tokens, base rules and component classes
+│   ├── types/index.ts       shared TypeScript interfaces and unions
+│   ├── App.tsx              routes, providers, animated route transitions
+│   └── main.tsx             entry point and font imports
+├── index.html               meta tags, Open Graph and Twitter card tags
+├── vercel.json              framework, build, output and SPA rewrite
+└── LICENSE                  MIT
+```
+
+## Architecture decisions
+
+- **Data is separate from UI.** `src/data/discoveries.ts` holds immutable seed content; components receive typed `Discovery` objects. Search, filtering, sorting, formatting and validation are pure functions in `src/lib`.
+- **Local-first state in one place.** `LibraryProvider` owns saved IDs and local submissions, validates anything read from LocalStorage, repairs malformed data on load, and syncs across tabs via the `storage` event.
+- **The URL is the explorer state.** Category, classification, sort and query are read from `useSearchParams`. The search input keeps its own immediate value and writes to the URL after a 160 ms pause, so fast typing never loses characters.
+- **Procedural artwork instead of stock images.** `DiscoveryArt` draws each entry's visual from a hash of its ID with the classification colour. It renders identically everywhere, adds no network requests and never breaks.
+- **A real design system.** Colour, type, spacing, borders and motion conventions are defined once. Tailwind supplies layout utilities; repeated primitives (buttons, pills, fields, badges, cards, artwork) are small, named classes and components.
+- **Safe by default.** External links use `target="_blank"` with `rel="noopener noreferrer"`. Stored submissions are schema-checked. URLs must be public `http(s)` addresses. React escapes all user text.
+- **No backend needed for the MVP.** The app is a static SPA. Saves and submissions intentionally stay on the device and the interface says so in the form, confirmation, detail page and footer.
+
+### LocalStorage keys
+
+| Key | Contents |
+| --- | --- |
+| `signal.saved.v1` | JSON array of saved discovery IDs, newest first |
+| `signal.submissions.v1` | JSON array of locally created `Discovery` objects |
+
+If either value is missing, malformed, the wrong shape or contains unsafe links, it is ignored and rewritten as a clean array on the next load.
+
+## Deploying to Vercel
+
+`vercel.json` is already configured for Vite: build `npm run build`, output `dist`, install `npm install`, and a catch-all rewrite to `index.html` so direct URLs such as `/explore` and `/discoveries/radio-garden` work.
+
+**Option A — connect GitHub (recommended)**
+
+1. Create a public GitHub repository named `signal-internet-discovery` under your account.
+2. Push this project (see below).
+3. In Vercel, choose **Add New → Project**, import the repository and keep the detected Vite settings. Deploy.
+
+**Option B — Vercel CLI**
+
+```bash
+npx vercel login
+npx vercel --prod
+```
+
+In both cases, after the first deploy:
+
+1. Replace the "Live demo" note at the top of this README with the verified production URL.
+2. Replace the relative `/og.png` values in `index.html` with `https://<your-domain>/og.png` so social scrapers resolve the preview image from any host.
+
+### Pushing to GitHub
+
+```bash
+# Option 1: GitHub CLI
+gh auth login
+gh repo create signal-internet-discovery --public --source=. --remote=origin --push
+
+# Option 2: create an empty public repository in the browser, then:
+git remote add origin https://github.com/<your-username>/signal-internet-discovery.git
+git push -u origin main
+```
+
+No secrets or environment variables are required.
+
+## Known limitations
+
+- **Local-only by design.** Saves and submissions exist only in the current browser and are not shared, synced or moderated. Clearing site data removes them.
+- **The seed archive ships in source.** Adding or editing curated entries means changing `src/data/discoveries.ts` and redeploying.
+- **Illustration is procedural, not photographic.** Entries do not show screenshots of the external sites; this avoids broken images, hotlinking and copyright questions.
+- **External sites can change.** SIGNAL links out and does not monitor uptime or content. All 24 URLs returned HTTP 200 at release.
+- **No automated test step in CI yet.** `npm run qa` is a local browser suite; the Vercel build runs the type check and production build.
+- **Open Graph image needs an absolute URL after deployment** (see the deploy notes above).
+
+## Future improvements
+
+- A small backend and accounts for a genuinely shared, moderated archive with real community submissions.
+- Direct URL import with automatic title, description and preview-image fetching.
+- Saved collections as shareable public lists.
+- Per-entry generated OG images and richer related-signal recommendations.
+- Optional PWA installation and offline reading.
+- CI workflow running `npm run build` and `npm run qa` on every pull request.
+
+## License and credits
+
+Released under the [MIT License](LICENSE).
+
+Fonts are self-hosted through Fontsource: **Space Grotesk** (Florian Karsten), **Instrument Serif** (Instrument) and **IBM Plex Mono** (IBM), under the SIL Open Font License 1.1. All logos, artwork and screenshots are original to this project.

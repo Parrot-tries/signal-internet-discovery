@@ -10,7 +10,9 @@
 
 **SIGNAL** is a curated digital archive for discovering forgotten websites, independent projects, open-source tools and hidden corners of the internet. It feels like an independent technology magazine: dark editorial layout, editorial typography, hand-picked entries and no algorithmic feed.
 
-> **Live demo:** not published yet. No Vercel or GitHub credentials were available during the build, so the production URL is waiting on the two-minute deploy in [Deploying to Vercel](#deploying-to-vercel). Replace this line with your verified URL after the first deploy.
+> **Live demo:** [https://signal-the-internet-s-lost-found-010wyc.freebuff.site](https://signal-the-internet-s-lost-found-010wyc.freebuff.site)
+>
+> The live site runs on Freebuff Sites (Cloudflare Workers static hosting) because no Vercel or GitHub login was available during the build. `vercel.json` is included for a Vercel deploy when you want to move it (see [Deploying to Vercel](#deploying-to-vercel)). The GitHub repository has not been published yet; see [Pushing to GitHub](#pushing-to-github).
 
 ![SIGNAL homepage on desktop](screenshots/desktop-home.png)
 
@@ -64,7 +66,7 @@ Every seed URL was checked before release. Descriptions are original editorial n
 | Fonts | Space Grotesk, Instrument Serif, IBM Plex Mono via Fontsource (self-hosted) |
 | Persistence | Browser LocalStorage |
 | Quality | Node-based browser QA with `playwright-core` against system Chrome or Edge |
-| Deployment | Vercel (`vercel.json` with SPA rewrites) |
+| Deployment | Live on Freebuff Sites (`site-worker.mjs` + `sites.manifest.json`); Vercel config in `vercel.json` for a Vercel deploy |
 
 ## Getting started
 
@@ -129,6 +131,8 @@ signal-internet-discovery/
 │   ├── App.tsx              routes, providers, animated route transitions
 │   └── main.tsx             entry point and font imports
 ├── index.html               meta tags, Open Graph and Twitter card tags
+├── site-worker.mjs          Worker that serves dist/ and falls back to index.html for deep links
+├── sites.manifest.json      Freebuff Sites deploy manifest
 ├── vercel.json              framework, build, output and SPA rewrite
 └── LICENSE                  MIT
 ```
@@ -152,7 +156,15 @@ signal-internet-discovery/
 
 If either value is missing, malformed, the wrong shape or contains unsafe links, it is ignored and rewritten as a clean array on the next load.
 
-## Deploying to Vercel
+## Deployment
+
+### Current live deployment
+
+The site is published on Freebuff Sites at <https://signal-the-internet-s-lost-found-010wyc.freebuff.site>. The build is `dist/`, served by `site-worker.mjs`, which returns `index.html` for deep links such as `/explore` and `/discoveries/radio-garden`. Social image tags in `index.html` use the absolute production URL. If the domain changes, update those tags and redeploy.
+
+To redeploy: run `npm run build`, then deploy the project with the Sites manifest `sites.manifest.json` (entrypoint `site-worker.mjs`, assets `dist/`, `spa: true`) and publish the production environment.
+
+### Deploying to Vercel
 
 `vercel.json` is already configured for Vite: build `npm run build`, output `dist`, install `npm install`, and a catch-all rewrite to `index.html` so direct URLs such as `/explore` and `/discoveries/radio-garden` work.
 
@@ -169,10 +181,7 @@ npx vercel login
 npx vercel --prod
 ```
 
-In both cases, after the first deploy:
-
-1. Replace the "Live demo" note at the top of this README with the verified production URL.
-2. Replace the relative `/og.png` values in `index.html` with `https://<your-domain>/og.png` so social scrapers resolve the preview image from any host.
+In both cases, after the first deploy, replace the "Live demo" URL at the top of this README and the `og:image`, `og:url` and `twitter:image` values in `index.html` with the new domain, then rebuild.
 
 ### Pushing to GitHub
 
@@ -195,7 +204,7 @@ No secrets or environment variables are required.
 - **Illustration is procedural, not photographic.** Entries do not show screenshots of the external sites; this avoids broken images, hotlinking and copyright questions.
 - **External sites can change.** SIGNAL links out and does not monitor uptime or content. All 24 URLs returned HTTP 200 at release.
 - **No automated test step in CI yet.** `npm run qa` is a local browser suite; the Vercel build runs the type check and production build.
-- **Open Graph image needs an absolute URL after deployment** (see the deploy notes above).
+- **Open Graph image uses the current production URL.** Update `og:image`, `og:url` and `twitter:image` in `index.html` if the site moves to another domain.
 
 ## Future improvements
 

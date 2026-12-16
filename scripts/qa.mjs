@@ -48,8 +48,12 @@ page.on('console', (message) => {
 });
 page.on('pageerror', (error) => pageErrors.push(error.message));
 page.on('requestfailed', (request) => {
-  if (request.url().startsWith(BASE_URL)) {
-    failedRequests.push(`${request.method()} ${request.url()} — ${request.failure()?.errorText ?? 'failed'}`);
+  const url = request.url();
+  // Hosting platforms can inject their own beacon (for example Cloudflare's
+  // /cdn-cgi/rum) that aborts on navigation. Ignore platform paths, not app ones.
+  const isPlatformPath = new URL(url).pathname.startsWith('/cdn-cgi/');
+  if (url.startsWith(BASE_URL) && !isPlatformPath) {
+    failedRequests.push(`${request.method()} ${url} — ${request.failure()?.errorText ?? 'failed'}`);
   }
 });
 
@@ -449,7 +453,7 @@ console.log(`\nQA summary: ${passed} passed, ${failed} failed (target: ${BASE_UR
 if (failed > 0) {
   console.log('\nFailures:');
   for (const result of results.filter((item) => !item.ok)) {
-    console.log(`\n- ${result.name}\n  ${String(result.error?.stack || result.error).split('\n').slice(0, 4).join('\n  ')}`);
+    console.log(`\n- ${result.name}\n  ${String(result.error?.stack || result.error).split('\n').slice(0, 40).join('\n  ')}`);
   }
   process.exitCode = 1;
 }

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SIGNAL — social preview</title>
+    <style>
+      @font-face {
+        font-family: 'Space Grotesk';
+        src: url('../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 300 700;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'Instrument Serif';
+        src: url('../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2')
+          format('woff2');
+        font-weight: 400;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        src: url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2')
+          format('woff2');
+        font-weight: 500;
+        font-style: normal;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 52px 64px 46px;
+        background-color: #080908;
+        background-image: radial-gradient(640px 420px at 88% 34%, rgba(200, 255, 61, 0.1), transparent 68%);
+        color: #f1efe6;
+        font-family: 'Space Grotesk', Arial, sans-serif;
+      }
+
+      body::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.07;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 24px;
+        border-bottom: 1px solid #222622;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand svg {
+        width: 34px;
+        height: 38px;
+        color: #c8ff3d;
+      }
+
+      .wordmark {
+        font-size: 27px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        line-height: 1;
+      }
+
+      .brand-square {
+        width: 7px;
+        height: 7px;
+        background: #c8ff3d;
+        margin-left: -4px;
+        margin-bottom: 1px;
+      }
+
+      .meta {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #989e93;
+      }
+
+      .main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding-top: 18px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 92px;
+        font-weight: 500;
+        line-height: 0.9;
+        letter-spacing: -0.055em;
+      }
+
+      h1 span {
+        display: block;
+      }
+
+      h1 em {
+        padding-right: 10px;
+        font-family: 'Instrument Serif', Georgia, serif;
+        font-weight: 400;
+        font-style: italic;
+        letter-spacing: -0.035em;
+        color: #c8ff3d;
+      }
+
+      .orbit {
+        position: relative;
+        flex: none;
+        width: 300px;
+        height: 300px;
+        margin-right: 12px;
+      }
+
+      .orbit svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .orbit-label {
+        position: absolute;
+        right: 6px;
+        top: 16px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #c8ff3d;
+      }
+
+      .bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+        padding-top: 22px;
+        border-top: 1px solid #222622;
+      }
+
+      .bottom p {
+        margin: 0;
+        max-width: 600px;
+        font-size: 20px;
+        line-height: 1.4;
+        color: #b3b8ad;
+      }
+
+      .tagline {
+        flex: none;
+        text-align: right;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.7;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #989e93;
+      }
+
+      .tagline strong {
+        display: block;
+        color: #f1efe6;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 48 52" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <path d="M6 24a18 18 0 0 1 24-16.9" />
+            <path d="M12 28a11.5 11.5 0 0 1 15.2-9.7" />
+            <path d="M42 28a18 18 0 0 1-24 16.9" />
+            <path d="M36 24a11.5 11.5 0 0 1-15.2 9.7" />
+          </g>
+          <circle cx="24" cy="26" r="4.4" fill="currentColor" />
+        </svg>
+        <span class="wordmark">SIGNAL</span>
+        <span class="brand-square"></span>
+      </div>
+      <div class="meta">Curated archive / Vol. 01 — Open web dispatch</div>
+    </div>
+
+    <div class="main">
+      <h1>
+        <span>The internet is</span>
+        <span><em>bigger</em> than</span>
+        <span>you think.</span>
+      </h1>
+
+      <div class="orbit" aria-hidden="true">
+        <span class="orbit-label">N° 01 / Signal</span>
+        <svg viewBox="0 0 300 300" fill="none">
+          <g stroke="#f1efe6" stroke-opacity="0.07">
+            <path d="M150 0V300M0 150H300M75 0V300M225 0V300M0 75H300M0 225H300" />
+          </g>
+          <circle cx="158" cy="152" r="132" fill="#c8ff3d" fill-opacity="0.055" />
+          <g stroke="#c8ff3d">
+            <circle cx="158" cy="152" r="38" stroke-width="2" />
+            <circle cx="158" cy="152" r="70" stroke-opacity="0.62" />
+            <circle cx="158" cy="152" r="102" stroke-opacity="0.36" />
+            <circle cx="158" cy="152" r="132" stroke-opacity="0.2" />
+            <circle cx="158" cy="152" r="122" stroke-dasharray="2 8" stroke-opacity="0.5" />
+          </g>
+          <g stroke="#f1efe6" stroke-opacity="0.16">
+            <path d="M158 8V296M14 152H302" />
+          </g>
+          <circle cx="227" cy="88" r="8" fill="#c8ff3d" />
+          <circle cx="227" cy="88" r="14" stroke="#c8ff3d" stroke-opacity="0.5" />
+          <circle cx="83" cy="222" r="4" fill="#f1efe6" fill-opacity="0.85" />
+          <g stroke="#f1efe6" stroke-opacity="0.35">
+            <path d="M18 34V18H34" />
+            <path d="M266 18H282V34" />
+            <path d="M18 266V282H34" />
+            <path d="M266 282H282V266" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <p>A hand-picked archive of forgotten websites, independent projects and hidden corners of the internet.</p>
+      <div class="tagline">
+        <strong>The internet's lost &amp; found</strong>
+        No feed. No algorithm. Just links.
+      </div>
+    </div>
+  </body>
+</html>

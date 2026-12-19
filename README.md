@@ -8,7 +8,7 @@ The Internet Is Bigger Than You Think.
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-080908?style=flat-square&logo=tailwindcss&logoColor=c8ff3d)](https://tailwindcss.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-c8ff3d?style=flat-square)](LICENSE)
 
-**SIGNAL* is a curated digital archive for discovering forgotten websites, independent projects, open-source tools and hidden corners of the internet. It feels like an independent technology magazine: dark editorial layout, editorial typography, hand-picked entries and no algorithmic feed.
+*SIGNAL* is a curated digital archive for discovering forgotten websites, independent projects, open-source tools and hidden corners of the internet. It feels like an independent technology magazine: dark editorial layout, editorial typography, hand-picked entries and no algorithmic feed.
 
 > **Live demo:** [https://parrot-tries.github.io/signal-internet-discovery/](https://parrot-tries.github.io/signal-internet-discovery/)
 >

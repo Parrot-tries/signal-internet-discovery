@@ -1,6 +1,6 @@
 # SIGNAL
 
-The Internet Is Bigger Than You Think.
+ The Internet Is Bigger Than You Think.
 
 [![React](https://img.shields.io/badge/React-19-080908?style=flat-square&logo=react&logoColor=c8ff3d)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-8-080908?style=flat-square&logo=vite&logoColor=c8ff3d)](https://vite.dev)

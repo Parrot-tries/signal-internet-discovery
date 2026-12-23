@@ -6,7 +6,11 @@
 [![Vite](https://img.shields.io/badge/Vite-8-080908?style=flat-square&logo=vite&logoColor=c8ff3d)](https://vite.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-080908?style=flat-square&logo=typescript&logoColor=c8ff3d)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-080908?style=flat-square&logo=tailwindcss&logoColor=c8ff3d)](https://tailwindcss.com)
+[![CI](https://github.com/Parrot-tries/signal-internet-discovery/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Parrot-tries/signal-internet-discovery/actions/workflows/ci.yml)
+[![Deploy to GitHub Pages](https://github.com/Parrot-tries/signal-internet-discovery/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/Parrot-tries/signal-internet-discovery/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-c8ff3d?style=flat-square)](LICENSE)
+
+[Live site](https://parrot-tries.github.io/signal-internet-discovery/) · [Portfolio case study](https://parrot-tries.github.io/#project-signal) · [Quick start](#getting-started) · [Contents](#contents)
 
 **SIGNAL is a curated digital archive for discovering forgotten websites, independent projects, open-source tools and hidden corners of the internet.** It feels like an independent technology magazine: dark editorial layout, editorial typography, hand-picked entries and no algorithmic feed.
 
@@ -14,7 +18,7 @@
 >
 > **Portfolio case study:** [https://parrot-tries.github.io/#project-signal](https://parrot-tries.github.io/#project-signal)
 >
-> The site is hosted on GitHub Pages and published by the `Deploy to GitHub Pages` workflow on every push to `main`. Code lives at [Parrot-tries/signal-internet-discovery](https://github.com/Parrot-tries/signal-internet-discovery). `vercel.json` is kept for an optional Vercel deploy (see [Deploying to Vercel](#deploying-to-vercel)).
+> The site is hosted on GitHub Pages and published by the `Deploy to GitHub Pages` workflow on every push to `main`. Code lives at [Parrot-tries/signal-internet-discovery](https://github.com/Parrot-tries/signal-internet-discovery). `vercel.json` is kept for an optional Vercel deploy (see [Deploying to Vercel](#deploying-to-vercel-optional)).
 
 ![SIGNAL homepage on desktop](screenshots/desktop-home.png)
 
@@ -29,6 +33,48 @@
 | <img src="screenshots/mobile-home.png" width="240" alt="SIGNAL mobile home" /> | <img src="screenshots/mobile-explorer.png" width="240" alt="SIGNAL mobile explorer" /> | <img src="screenshots/mobile-menu.png" width="240" alt="SIGNAL mobile navigation" /> |
 
 More real captures live in [`screenshots/`](screenshots): featured section, submit form, saved collection, empty states, mobile detail. All screenshots are produced from the running app with `npm run screenshots`.
+
+## Contents
+
+- [Getting started](#getting-started) · [Features](#features) · [The archive](#the-archive) · [Tech stack](#tech-stack) · [Project structure](#project-structure)
+- [Architecture decisions](#architecture-decisions) · [Deployment](#deployment) · [Known limitations](#known-limitations) · [Future improvements](#future-improvements) · [License and credits](#license-and-credits)
+
+## Getting started
+
+Requirements: **Node.js 20.19+** and npm. Chrome or Edge is needed only for `npm run qa` and `npm run screenshots`; set `CHROME_PATH` if the browser is not found automatically.
+
+```bash
+# 1. Install
+npm install
+
+# 2. Start the development server
+npm run dev          # http://127.0.0.1:5173
+
+# 3. Production build + type check
+npm run build        # tsc --noEmit && vite build -> dist/
+
+# 4. Preview the production build
+npm run preview      # http://127.0.0.1:4173
+```
+
+### Verify it yourself
+
+```bash
+# With the dev server running on port 5173 (or set SIGNAL_URL)
+npm run qa             # 29 browser checks: routes, search, filters, saving, submit, responsive, runtime errors
+npm run screenshots    # regenerates screenshots/*.png and public/og.png
+```
+
+Both scripts default to `http://127.0.0.1:5173`. To test another server, for example the production preview:
+
+```bash
+# Git Bash / macOS / Linux
+SIGNAL_URL=http://127.0.0.1:4173 npm run qa
+SIGNAL_URL=http://127.0.0.1:4173 npm run screenshots
+
+# PowerShell
+$env:SIGNAL_URL="http://127.0.0.1:4173"; npm run qa
+```
 
 ## Features
 
@@ -69,43 +115,6 @@ Every seed URL was checked before release. Descriptions are original editorial n
 | Persistence | Browser LocalStorage |
 | Quality | Node-based browser QA with `playwright-core` against system Chrome or Edge |
 | Deployment | GitHub Pages via `.github/workflows/deploy.yml`; `vercel.json` kept for an optional Vercel deploy |
-
-## Getting started
-
-Requirements: **Node.js 20.19+** and npm. Chrome or Edge is needed only for `npm run qa` and `npm run screenshots`; set `CHROME_PATH` if the browser is not found automatically.
-
-```bash
-# 1. Install
-npm install
-
-# 2. Start the development server
-npm run dev          # http://127.0.0.1:5173
-
-# 3. Production build + type check
-npm run build        # tsc --noEmit && vite build -> dist/
-
-# 4. Preview the production build
-npm run preview      # http://127.0.0.1:4173
-```
-
-### Verify it yourself
-
-```bash
-# With the dev server running on port 5173 (or set SIGNAL_URL)
-npm run qa             # 29 browser checks: routes, search, filters, saving, submit, responsive, runtime errors
-npm run screenshots    # regenerates screenshots/*.png and public/og.png
-```
-
-Both scripts default to `http://127.0.0.1:5173`. To test another server, for example the production preview:
-
-```bash
-# Git Bash / macOS / Linux
-SIGNAL_URL=http://127.0.0.1:4173 npm run qa
-SIGNAL_URL=http://127.0.0.1:4173 npm run screenshots
-
-# PowerShell
-$env:SIGNAL_URL="http://127.0.0.1:4173"; npm run qa
-```
 
 ## Project structure
 

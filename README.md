@@ -12,7 +12,7 @@
 
 [Live site](https://parrot-tries.github.io/signal-internet-discovery/) · [Portfolio case study](https://parrot-tries.github.io/#project-signal) · [Quick start](#getting-started) · [Contents](#contents)
 
-**SIGNAL is a curated digital archive for discovering forgotten websites, independent projects, open-source tools and hidden corners of the internet.** It feels like an independent technology magazine: dark editorial layout, editorial typography, hand-picked entries and no algorithmic feed.
+**SIGNAL is a curated digital archive for discovering forgotten websites, independent projects, open-source tools and hidden corners of the internet.** It feels like an independent technology magazine: dark editorial layout, serif display typography, hand-picked entries and no algorithmic feed.
 
 > **Live demo:** [https://parrot-tries.github.io/signal-internet-discovery/](https://parrot-tries.github.io/signal-internet-discovery/)
 >
@@ -28,15 +28,19 @@
 | --- | --- |
 | ![SIGNAL explorer](screenshots/discovery-explorer.png) | ![Radio Garden detail page](screenshots/discovery-detail.png) |
 
+| Featured section | Submit a discovery | Saved collection |
+| --- | --- | --- |
+| ![SIGNAL featured section](screenshots/desktop-featured.png) | ![SIGNAL submit form](screenshots/submit-discovery.png) | ![SIGNAL saved collection](screenshots/saved-collection.png) |
+
 | Mobile home | Mobile explorer | Mobile menu |
 | --- | --- | --- |
 | <img src="screenshots/mobile-home.png" width="240" alt="SIGNAL mobile home" /> | <img src="screenshots/mobile-explorer.png" width="240" alt="SIGNAL mobile explorer" /> | <img src="screenshots/mobile-menu.png" width="240" alt="SIGNAL mobile navigation" /> |
 
-More real captures live in [`screenshots/`](screenshots): featured section, submit form, saved collection, empty states, mobile detail. All screenshots are produced from the running app with `npm run screenshots`.
+All screenshots are produced from the running app with `npm run screenshots`; the remaining captures (empty states, mobile detail) live in [`screenshots/`](screenshots).
 
 ## Contents
 
-- [Getting started](#getting-started) · [Features](#features) · [The archive](#the-archive) · [Tech stack](#tech-stack) · [Project structure](#project-structure)
+- [Getting started](#getting-started) · [Features](#features) · [The archive](#the-archive) · [Tech stack](#tech-stack) · [Design tokens](#design-tokens) · [Project structure](#project-structure)
 - [Architecture decisions](#architecture-decisions) · [Deployment](#deployment) · [Known limitations](#known-limitations) · [Future improvements](#future-improvements) · [License and credits](#license-and-credits)
 
 ## Getting started
@@ -115,6 +119,22 @@ Every seed URL was checked before release. Descriptions are original editorial n
 | Persistence | Browser LocalStorage |
 | Quality | Node-based browser QA with `playwright-core` against system Chrome or Edge |
 | Deployment | GitHub Pages via `.github/workflows/deploy.yml`; `vercel.json` kept for an optional Vercel deploy |
+
+## Design tokens
+
+Defined once in `src/styles/index.css` as a Tailwind CSS 4 `@theme` block:
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--color-bg` | `#080908` | Page background |
+| `--color-surface` / `--color-raised` / `--color-panel` | `#0c0e0c`, `#121512`, `#101310` | Cards, elevated panels and inputs |
+| `--color-ink` | `#f1efe6` | Primary text |
+| `--color-muted` / `--color-faint` | `#989e93`, `#6d746a` | Secondary text and metadata |
+| `--color-line` / `--color-line-strong` | `#222622`, `#383e36` | Hairlines and active borders |
+| `--color-lime` | `#c8ff3d` | Accent, focus and primary actions |
+| `--color-lime-soft` / `--color-lime-ink` | `#dcff7a`, `#0b0e05` | Hover accent and text on lime |
+
+Type: **Space Grotesk** for UI and body, **Instrument Serif** for display headlines, **IBM Plex Mono** for labels, numbers and archive codes. All three are self-hosted through Fontsource.
 
 ## Project structure
 

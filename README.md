@@ -14,11 +14,9 @@
 
 **SIGNAL is a curated digital archive for discovering forgotten websites, independent projects, open-source tools and hidden corners of the internet.** It feels like an independent technology magazine: dark editorial layout, serif display typography, hand-picked entries and no algorithmic feed.
 
-> **Live demo:** [https://parrot-tries.github.io/signal-internet-discovery/](https://parrot-tries.github.io/signal-internet-discovery/)
+> **Live:** <https://parrot-tries.github.io/signal-internet-discovery/> · **Portfolio case study:** <https://parrot-tries.github.io/#project-signal>
 >
-> **Portfolio case study:** [https://parrot-tries.github.io/#project-signal](https://parrot-tries.github.io/#project-signal)
->
-> The site is hosted on GitHub Pages and published by the `Deploy to GitHub Pages` workflow on every push to `main`. Code lives at [Parrot-tries/signal-internet-discovery](https://github.com/Parrot-tries/signal-internet-discovery). `vercel.json` is kept for an optional Vercel deploy (see [Deploying to Vercel](#deploying-to-vercel-optional)).
+> Hosted on GitHub Pages and published by the `Deploy to GitHub Pages` workflow on every push to `main`. `vercel.json` is kept for an optional Vercel deploy (see [Deploying to Vercel](#deploying-to-vercel-optional)).
 
 ![SIGNAL homepage on desktop](screenshots/desktop-home.png)
 

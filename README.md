@@ -102,6 +102,35 @@ The seed archive contains **24 real websites** across six territories (Archives,
 | **Open Source** | Projects and developer resources built in the open | Sky |
 | **Hidden** | Underrated corners that deserve more attention | Rose |
 
+### All 24 entries
+
+| Territory | Site | Classification | Tagline |
+| --- | --- | --- | --- |
+| Archives | [Internet Archive](https://archive.org) | Lost | A library that outlives the web. |
+| Archives | [The Public Domain Review](https://publicdomainreview.org) | Hidden | Old ideas, still wide awake. |
+| Archives | [Project Gutenberg](https://www.gutenberg.org) | Lost | The library that predates the browser. |
+| Archives | [NYPL Digital Collections](https://digitalcollections.nypl.org) | Lost | A city's memory, digitized. |
+| Developer Tools | [GitHub](https://github.com) | Open Source | Where open source ships. |
+| Developer Tools | [Godot Engine](https://godotengine.org) | Open Source | A game engine with nothing to hide. |
+| Developer Tools | [Excalidraw](https://excalidraw.com) | Useful | A whiteboard that loads before your idea fades. |
+| Developer Tools | [Photopea](https://www.photopea.com) | Useful | A full image editor, hiding in a tab. |
+| Creative Coding | [Three.js](https://threejs.org) | Open Source | The web, in three dimensions. |
+| Creative Coding | [JSFiddle](https://jsfiddle.net) | Useful | A workbench for small web ideas. |
+| Creative Coding | [100,000 Stars](https://stars.chromeexperiments.com) | Experimental | A map of our galactic neighborhood. |
+| Creative Coding | [Observable](https://observablehq.com) | Useful | Notebooks that think in data. |
+| Design | [Are.na](https://www.are.na) | Hidden | Collect slowly. Think in public. |
+| Design | [Brutalist Websites](https://brutalistwebsites.com) | Experimental | When websites stopped pretending. |
+| Design | [Fontshare](https://www.fontshare.com) | Useful | Quality type, free to use. |
+| Design | [Coolors](https://coolors.co) | Useful | Palettes at the speed of a spacebar. |
+| Maps & Place | [OpenStreetMap](https://www.openstreetmap.org) | Open Source | A map of the world, made by the world. |
+| Maps & Place | [Radio Garden](https://radio.garden) | Experimental | Spin the globe. Hear somewhere else. |
+| Maps & Place | [Windy](https://www.windy.com) | Useful | Weather as a moving picture. |
+| Maps & Place | [David Rumsey Map Collection](https://www.davidrumsey.com) | Hidden | Centuries of place, in high resolution. |
+| Internet Culture | [Neocities](https://neocities.org) | Hidden | The personal web is still alive. |
+| Internet Culture | [The Useless Web](https://theuselessweb.com) | Experimental | One button. No practical purpose. |
+| Internet Culture | [Marginalia Search](https://marginalia-search.com) | Hidden | A search engine for the weird web. |
+| Internet Culture | [Every Noise at Once](https://everynoise.com) | Experimental | A map of music you have never named. |
+
 Every seed URL was checked before release. Descriptions are original editorial notes, not copied site copy. `addedAt` records when an entry joined SIGNAL, not when the website was founded.
 
 ## Tech stack
